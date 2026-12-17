@@ -159,6 +159,57 @@ int countBetween(int* a, int n) {
 /*
 // Problem 5
 
+#include <iostream>
+using namespace std;
+
+int countCharacters(const char* words[], int n, const char* chars) {
+    int have[26] = {0};
+
+    const char* p = chars;
+    while (*p != '\0') {
+        have[*p - 'a']++;
+        p++;
+    }
+
+    int total = 0;
+
+    for (int i = 0; i < n; i++) {
+        int need[26] = {0};
+
+        const char* q = words[i];
+        int len = 1;
+
+        while (*q != '\0') {
+            need[*q - 'a']++;
+            len++;
+            q++;
+        }
+
+        bool good = true;
+
+        for (int j = 0; j < 26; j++) {
+            if (need[j] > have[j]) {
+                good = false;
+            }
+        }
+
+        if (good) {
+            total += len;
+        }
+    }
+
+    return total;
+}
+
+int main() {
+    const char* words[] = {"cat", "bt", "hat", "tree"};
+    const char* chars = "atach";
+
+    cout << countCharacters(words, 4, chars) << endl;
+
+    return 0;
+}
+
 */
 
 /*
